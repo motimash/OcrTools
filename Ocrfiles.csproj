@@ -1,0 +1,63 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="license/LEADTOOLS.lic">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="license/LEADTOOLS.lic.key">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+    <!-- ⬇️ Your full local runtime set -->
+    <Content Include="OcrLEADRuntime\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+
+    <!-- <None Include="Properties\launchSettings.json" CopyToOutputDirectory="PreserveNewest" /> -->
+  </ItemGroup>
+
+  <!-- Block the package from injecting its content/targets to avoid duplicates -->
+  <ItemGroup>
+    <PackageReference Include="LEADTOOLS.Ocr.Languages.Main.Net" Version="22.0.0.11">
+      <ExcludeAssets>content;contentFiles;build;buildTransitive</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+<ItemGroup>
+  <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.8" />
+  <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.8" />
+  <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="9.0.8" />
+  <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="9.0.8" />
+</ItemGroup>
+
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.66" />
+    <PackageReference Include="Leadtools.Annotations" Version="22.0.0.11" />
+    <PackageReference Include="Leadtools.Annotations.NETStandard" Version="22.0.0.11" />
+    <PackageReference Include="Leadtools.Document.Sdk" Version="22.0.0.11" />
+    <PackageReference Include="Leadtools.Formats.Raster.Additional" Version="22.0.0.11" />
+    <PackageReference Include="Leadtools.Formats.Raster.Common" Version="22.0.0.11" />
+    <PackageReference Include="Leadtools.Image.Processing" Version="22.0.0.11" />
+    <PackageReference Include="Leadtools.Jpeg2000" Version="22.0.0.11" />
+    <PackageReference Include="Microsoft.AspNetCore.StaticFiles" Version="2.3.0" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="9.0.8" />
+  </ItemGroup>
+</Project>
